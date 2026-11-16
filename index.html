@@ -1,10 +1,9 @@
-<!DOCTYPE html><!-- v3.7.10-sheets-url-fixed -->
+<!DOCTYPE html><!-- v4.1.0-elementos-limpios -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>IE-Pro v3.7 - Ingeniería Industrial & Google Sheets</title>
-
+    <title>IE-Pro v4.1 - Ingeniería Industrial & Google Sheets</title>
     <!-- Script de Emergencia: Destruye Service Workers viejos -->
     <script>
         if ('serviceWorker' in navigator) {
@@ -15,21 +14,17 @@
             });
         }
     </script>
-
     <!-- Vinculación del Manifiesto e Ícono Personalizado -->
-    <link rel="manifest" href="./manifest.json?v=380">
+    <link rel="manifest" href="./manifest.json?v=410">
     <link rel="icon" type="image/png" sizes="512x512" href="./app.png">
     <link rel="apple-touch-icon" sizes="512x512" href="./app.png">
-
     <!-- Meta tags para Pantalla Completa Real -->
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0d1117">
-    
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
     <style>
         body {
             background-color: #0b0f19;
@@ -49,7 +44,6 @@
 </head>
 <body class="min-h-screen p-3 md:p-6">
     <div class="max-w-7xl mx-auto space-y-4">
-        
         <!-- Header Principal Editable -->
         <header class="flex flex-col lg:flex-row justify-between items-start lg:items-center bg-[#161b22] border border-[#30363d] p-4 rounded-xl gap-4 shadow-lg">
             <div class="flex items-center space-x-3">
@@ -57,12 +51,11 @@
                 <div>
                     <div class="flex items-center space-x-2">
                         <h1 class="text-xl font-bold tracking-wide">IE-Pro</h1>
-                        <span class="bg-emerald-600/30 text-emerald-400 text-xs px-2 py-0.5 rounded border border-emerald-500/30 font-semibold">Sheets v3.7.10</span>
+                        <span class="bg-emerald-600/30 text-emerald-400 text-xs px-2 py-0.5 rounded border border-emerald-500/30 font-semibold">Sheets v4.1.0</span>
                     </div>
                     <p class="text-xs text-gray-400">Ingeniería Industrial & Métodos y Tiempos</p>
                 </div>
             </div>
-
             <div class="flex flex-wrap gap-2">
                 <button onclick="enviarAGoogleSheets()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-3 py-2 rounded-lg shadow transition flex items-center space-x-1.5">
                     <span>☁️</span><span>Guardar en Google Sheets</span>
@@ -71,10 +64,9 @@
                     <span>💾</span><span>Resp. JSON</span>
                 </button>
             </div>
-
-            <!-- Campos Editables del Estudio -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full lg:w-auto">
-                <div class="bg-[#0b0f19] border border-[#30363d] px-3 py-1.5 rounded-lg text-xs">
+            <!-- Campos Editables del Estudio (Incluye Insertos e Izaje) -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 w-full lg:w-auto">
+                <div class="bg-[#0b0f19] border border-[#30363d] px-3 py-1.5 rounded-lg text-xs col-span-2 sm:col-span-1">
                     <span class="text-gray-400 block text-[10px]">Estudio ✎</span>
                     <input type="text" id="input-estudio" value="Estudio Moldeo PPV-001A" class="bg-transparent font-medium text-gray-200 w-full focus:outline-none focus:border-blue-500 border-b border-transparent">
                 </div>
@@ -86,54 +78,49 @@
                     <span class="text-gray-400 block text-[10px]">Takt Time (s) ✎</span>
                     <input type="text" id="input-takt" value="48.04" class="bg-transparent font-bold text-amber-400 w-full focus:outline-none focus:border-blue-500 border-b border-transparent">
                 </div>
+                <div class="bg-[#0b0f19] border border-[#30363d] px-3 py-1.5 rounded-lg text-xs">
+                    <span class="text-gray-400 block text-[10px]">Insertos (Cant.) ✎</span>
+                    <input type="number" id="input-insertos" value="0" min="0" class="bg-transparent font-bold text-blue-400 w-full focus:outline-none focus:border-blue-500 border-b border-transparent">
+                </div>
+                <div class="bg-[#0b0f19] border border-[#30363d] px-3 py-1.5 rounded-lg text-xs">
+                    <span class="text-gray-400 block text-[10px]">Izaje (Cant.) ✎</span>
+                    <input type="number" id="input-izaje" value="0" min="0" class="bg-transparent font-bold text-emerald-400 w-full focus:outline-none focus:border-blue-500 border-b border-transparent">
+                </div>
             </div>
         </header>
 
-        <!-- Pestañas de Navegación -->
+        <!-- Pestaña Única de Navegación -->
         <nav class="flex overflow-x-auto space-x-1 bg-[#161b22] p-1.5 rounded-xl border border-[#30363d]">
-            <button onclick="cambiarTab(1)" id="tab-btn-1" class="tab-btn bg-blue-600 text-white text-xs font-medium px-4 py-2 rounded-lg whitespace-nowrap shadow">1. Cronómetro</button>
-            <button onclick="cambiarTab(2)" id="tab-btn-2" class="tab-btn text-gray-400 hover:text-gray-200 text-xs font-medium px-4 py-2 rounded-lg whitespace-nowrap transition">2. Hojas/Ergo</button>
-            <button onclick="cambiarTab(3)" id="tab-btn-3" class="tab-btn text-gray-400 hover:text-gray-200 text-xs font-medium px-4 py-2 rounded-lg whitespace-nowrap transition">3. Suplementos</button>
-            <button onclick="cambiarTab(4)" id="tab-btn-4" class="tab-btn text-gray-400 hover:text-gray-200 text-xs font-medium px-4 py-2 rounded-lg whitespace-nowrap transition">4. Multitarea</button>
-            <button onclick="cambiarTab(5)" id="tab-btn-5" class="tab-btn text-gray-400 hover:text-gray-200 text-xs font-medium px-4 py-2 rounded-lg whitespace-nowrap transition">5. Costos/Takt</button>
-            <button onclick="cambiarTab(6)" id="tab-btn-6" class="tab-btn text-gray-400 hover:text-gray-200 text-xs font-medium px-4 py-2 rounded-lg whitespace-nowrap transition">6. Dashboard</button>
+            <button id="tab-btn-1" class="tab-btn bg-blue-600 text-white text-xs font-medium px-4 py-2 rounded-lg whitespace-nowrap shadow">Cronómetro</button>
         </nav>
 
         <!-- SECCIÓN 1 -->
         <div id="seccion-1" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            
             <!-- Columna Izquierda: Cronómetro Principal -->
             <div class="lg:col-span-5 space-y-4">
-                
                 <div class="app-card p-4 rounded-xl shadow-lg space-y-3">
                     <div class="flex justify-between items-center">
                         <span class="bg-[#21262d] border border-[#30363d] text-gray-300 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">CRONÓMETRO DIGITAL</span>
                         <span id="txt-tomas" class="text-xs text-gray-400">Tomas: 0</span>
                     </div>
-
                     <div class="bg-[#0b0f19] border border-[#30363d] py-6 rounded-xl text-center shadow-inner">
                         <div id="display-cronometro" class="text-4xl md:text-5xl font-mono font-extrabold text-amber-500 tracking-wider">00:00.00</div>
                     </div>
-
                     <div class="flex gap-2">
                         <button onclick="toggleCronometro()" id="b-start" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 rounded-lg shadow transition">▶ Iniciar / Parar</button>
                         <button onclick="registrarLap()" id="b-lap" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold py-2.5 rounded-lg shadow transition">⏱ Registrar Lap</button>
                         <button onclick="resetCronometro()" class="bg-[#21262d] hover:bg-red-900/50 text-gray-300 border border-[#30363d] text-xs px-3 py-2.5 rounded-lg shadow transition" title="Reiniciar Tomas">🔄</button>
                     </div>
-
                     <div class="flex justify-between text-xs text-gray-400 px-1 font-mono">
                         <div>ACUMULADO TOTAL: <span id="txt-acumulado" class="text-gray-200 font-semibold">00:00.00</span></div>
                         <div>ÚLTIMO LAP: <span id="txt-lap" class="text-gray-200 font-semibold">00:00.00</span></div>
                     </div>
                 </div>
-
                 <!-- Elemento Activo -->
                 <div class="app-card p-4 rounded-xl shadow-lg space-y-3">
                     <label class="text-xs font-bold text-gray-300 uppercase tracking-wide">ELEMENTO / OPERACIÓN ACTIVA:</label>
                     <select id="select-elemento" onchange="actualizarSeleccionActiva()" class="w-full bg-[#0b0f19] border border-[#30363d] text-gray-200 text-xs rounded-lg p-2.5 focus:outline-none focus:border-blue-500">
-                        <!-- Se llena dinámicamente -->
                     </select>
-
                     <div class="space-y-1.5 pt-1">
                         <div class="flex justify-between text-xs font-medium text-gray-300">
                             <span>VALORACIÓN DEL RITMO (OIT %):</span>
@@ -142,13 +129,11 @@
                         <input type="range" id="range-ritmo" min="50" max="150" value="100" oninput="actualizarRitmo(this.value)" class="w-full accent-blue-600 bg-[#0b0f19] rounded-lg h-2 cursor-pointer">
                     </div>
                 </div>
-
             </div>
 
             <!-- Columna Derecha: Tarjeta de Ciclo y Tabla -->
             <div class="lg:col-span-7 space-y-4">
                 <div class="app-card p-4 rounded-xl shadow-lg space-y-4">
-                    
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-[#30363d] pb-3">
                         <div>
                             <h2 class="text-sm font-bold text-gray-200 flex items-center space-x-1.5">
@@ -209,24 +194,12 @@
                                 </tr>
                             </thead>
                             <tbody id="cuerpo-tabla-elementos" class="text-xs divide-y divide-[#30363d]">
-                                <!-- Se llena dinámicamente -->
                             </tbody>
                         </table>
                     </div>
-
                 </div>
             </div>
         </div>
-
-        <!-- SECCIONES EXTRAS -->
-        <div id="seccion-contenido-extra" class="hidden app-card p-6 rounded-xl shadow-lg space-y-4 text-center">
-            <h2 id="titulo-seccion-activa" class="text-lg font-bold text-amber-400">Módulo en Carga</h2>
-            <p class="text-sm text-gray-300">Este módulo operativo está sincronizado con la estructura industrial de IE-Pro v3.7.10.</p>
-            <button onclick="cambiarTab(1)" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow transition">
-                ← Volver al Cronómetro Principal
-            </button>
-        </div>
-
     </div>
 
     <!-- Script Completo e Integrado -->
@@ -243,12 +216,13 @@
         let cicloAcumuladoPausa = 0;
         let estaCorriendoCiclo = false;
 
+        // Elementos limpios con numeración correlativa simple (1, 2, 3...)
         let elementosEstudio = [
-            { id: 1, nombre: "1. 4. 1- Alineación de conformadores", tipo: "Manual", tomas: [], ritmo: 100 },
-            { id: 2, nombre: "2. 5. Es cuadrado", tipo: "Manual", tomas: [], ritmo: 100 },
-            { id: 3, nombre: "3. 7. Colocación de desmoldante", tipo: "Manual", tomas: [], ritmo: 100 },
-            { id: 4, nombre: "4. 8. Colocación de armadura", tipo: "Manual", tomas: [], ritmo: 100 },
-            { id: 5, nombre: "5. 9. Colocación de insertos", tipo: "Manual", tomas: [], ritmo: 100 }
+            { id: 1, nombre: "Alineación de conformadores", tipo: "Manual", tomas: [], ritmo: 100 },
+            { id: 2, nombre: "Es cuadrado", tipo: "Manual", tomas: [], ritmo: 100 },
+            { id: 3, nombre: "Colocación de desmoldante", tipo: "Manual", tomas: [], ritmo: 100 },
+            { id: 4, nombre: "Colocación de armadura", tipo: "Manual", tomas: [], ritmo: 100 },
+            { id: 5, nombre: "Colocación de insertos", tipo: "Manual", tomas: [], ritmo: 100 }
         ];
 
         window.onload = function() {
@@ -265,7 +239,7 @@
             elementosEstudio.forEach((el, index) => {
                 let opt = document.createElement('option');
                 opt.value = index;
-                opt.text = `${el.nombre} (${el.tipo})`;
+                opt.text = `${index + 1}. ${el.nombre} (${el.tipo})`;
                 select.appendChild(opt);
             });
             if (valorActual < select.options.length) {
@@ -292,7 +266,7 @@
                 let fila = document.createElement('tr');
                 fila.className = "hover:bg-[#1f242c] transition";
                 fila.innerHTML = `
-                    <td class="p-2.5 font-medium text-gray-200">${el.nombre}</td>
+                    <td class="p-2.5 font-medium text-gray-200">${index + 1}. ${el.nombre}</td>
                     <td class="p-2.5 text-center"><span class="bg-[#21262d] text-gray-300 text-[10px] px-2 py-0.5 rounded border border-[#30363d]">${el.tipo}</span></td>
                     <td class="p-2.5 text-center font-mono">${nTomas}</td>
                     <td class="p-2.5 text-right font-mono text-gray-200">${promedioTo.toFixed(2)}s</td>
@@ -315,7 +289,7 @@
         }
 
         function limpiarTomasElemento(index) {
-            if(confirm(`¿Desea borrar las tomas de "${elementosEstudio[index].nombre}"?`)) {
+            if(confirm(`¿Desea borrar las tomas de "${index + 1}. ${elementosEstudio[index].nombre}"?`)) {
                 elementosEstudio[index].tomas = [];
                 renderizarTablaElementos();
                 recalcularTotales();
@@ -329,7 +303,7 @@
             
             elementosEstudio.push({
                 id: elementosEstudio.length + 1,
-                nombre: `${elementosEstudio.length + 1}. ${nombre}`,
+                nombre: nombre,
                 tipo: tipo || "Manual",
                 tomas: [],
                 ritmo: 100
@@ -363,7 +337,6 @@
             document.getElementById('txt-remanente').innerText = textoRemanente;
         }
 
-        // CONTROL DE CICLO TOTAL: Inicia ambos simultáneamente, o pausa ambos al mismo tiempo
         function toggleCronometroCiclo() {
             const btn = document.getElementById('b-ciclo-start');
             if (!estaCorriendoCiclo) {
@@ -422,34 +395,6 @@
             }
         }
 
-        function cambiarTab(num) {
-            for(let i=1; i<=6; i++) {
-                let btn = document.getElementById('tab-btn-' + i);
-                if(btn) {
-                    if(i === num) {
-                        btn.className = "tab-btn bg-blue-600 text-white text-xs font-medium px-4 py-2 rounded-lg whitespace-nowrap shadow";
-                    } else {
-                        btn.className = "tab-btn text-gray-400 hover:text-gray-200 text-xs font-medium px-4 py-2 rounded-lg whitespace-nowrap transition";
-                    }
-                }
-            }
-
-            const secCronometro = document.getElementById('seccion-1');
-            const secExtra = document.getElementById('seccion-contenido-extra');
-            const tituloExtra = document.getElementById('titulo-seccion-activa');
-
-            if(num === 1) {
-                secCronometro.classList.remove('hidden');
-                secExtra.classList.add('hidden');
-            } else {
-                secCronometro.classList.add('hidden');
-                secExtra.classList.remove('hidden');
-                const nombresTabs = ["", "1. Cronómetro", "2. Hojas de Proceso / Ergonomía", "3. Suplementos y Tolerancias", "4. Línea de Balance / Multitarea", "5. Análisis de Costos y Takt Time", "6. Dashboard de Productividad"];
-                tituloExtra.innerText = nombresTabs[num];
-            }
-        }
-
-        // CONTROL ELEMENTAL
         function toggleCronometro() {
             const btn = document.getElementById('b-start');
             if (!estaCorriendo) {
@@ -508,7 +453,6 @@
         function registrarLap() {
             let ahora = Date.now();
             if (!estaCorriendo) return;
-
             let tiempoObservadoMs = ahora - tiempoInicioElemento;
             if (tiempoObservadoMs < 50) return;
 
@@ -518,7 +462,6 @@
 
             let selectEl = document.getElementById('select-elemento');
             let indexSel = parseInt(selectEl.value);
-
             if(!isNaN(indexSel) && elementosEstudio[indexSel]) {
                 elementosEstudio[indexSel].tomas.push(tiempoSeg);
                 renderizarTablaElementos();
@@ -546,18 +489,29 @@
                    (cent < 10 ? "0" : "") + cent;
         }
 
-        // --- FUNCIÓN DE ENVÍO A GOOGLE SHEETS (CON TU URL INTEGRADA) ---
+        // --- FUNCIÓN DE ENVÍO A GOOGLE SHEETS ---
         function enviarAGoogleSheets() {
             const urlGoogleScript = "https://script.google.com/macros/s/AKfycbyfGLHl4yMe4zGbstosCyJAMwBIUuWBseR_egpoNOqKqx4fme7rh_drkNAEt1cD4y-Uig/exec";
-
             let cicloTotalVal = document.getElementById('txt-ciclo-total').innerText.replace('s', '').trim();
+            
+            // Enviamos el nombre limpio junto con su número correlativo oficial para que Google Sheets lo reciba ordenado
+            let elementosParaEnviar = elementosEstudio.map((el, idx) => {
+                return {
+                    nombre: `${idx + 1}. ${el.nombre}`,
+                    tipo: el.tipo,
+                    tomas: el.tomas,
+                    ritmo: el.ritmo
+                };
+            });
 
             let datosEstudio = {
                 estudio: document.getElementById('input-estudio').value,
                 operario: document.getElementById('input-operario').value,
                 taktTime: document.getElementById('input-takt').value,
+                insertos: parseInt(document.getElementById('input-insertos').value) || 0,
+                izaje: parseInt(document.getElementById('input-izaje').value) || 0,
                 cicloTotalOperacion: cicloTotalVal,
-                elementos: elementosEstudio
+                elementos: elementosParaEnviar
             };
 
             let btnOriginal = document.querySelector('button[onclick="enviarAGoogleSheets()"]');
@@ -587,12 +541,23 @@
         }
 
         function exportarJSON() {
+            let elementosParaExportar = elementosEstudio.map((el, idx) => {
+                return {
+                    nombre: `${idx + 1}. ${el.nombre}`,
+                    tipo: el.tipo,
+                    tomas: el.tomas,
+                    ritmo: el.ritmo
+                };
+            });
+
             let datosEstudio = {
                 estudio: document.getElementById('input-estudio').value,
                 operario: document.getElementById('input-operario').value,
                 taktTime: document.getElementById('input-takt').value,
+                insertos: parseInt(document.getElementById('input-insertos').value) || 0,
+                izaje: parseInt(document.getElementById('input-izaje').value) || 0,
                 cicloTotalOperacion: document.getElementById('txt-ciclo-total').innerText,
-                elementos: elementosEstudio
+                elementos: elementosParaExportar
             };
             let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(datosEstudio, null, 2));
             let a = document.createElement('a');
